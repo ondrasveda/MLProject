@@ -1,0 +1,153 @@
+{
+  "accuracy": 0.49593740595847124,
+  "balanced_accuracy": 0.49498744265914685,
+  "macro_f1": 0.46548753172902163,
+  "weighted_f1": 0.4864096123227484,
+  "confusion_matrix": [
+    [
+      827,
+      196,
+      83,
+      33
+    ],
+    [
+      347,
+      343,
+      249,
+      103
+    ],
+    [
+      160,
+      212,
+      327,
+      167
+    ],
+    [
+      15,
+      23,
+      87,
+      151
+    ]
+  ],
+  "classification_report": {
+    "Velmi nizky zajem": {
+      "precision": 0.6130467012601928,
+      "recall": 0.7260755048287972,
+      "f1-score": 0.6647909967845659,
+      "support": 1139.0
+    },
+    "Nizky zajem": {
+      "precision": 0.44315245478036175,
+      "recall": 0.3291746641074856,
+      "f1-score": 0.3777533039647577,
+      "support": 1042.0
+    },
+    "Stredni zajem": {
+      "precision": 0.4383378016085791,
+      "recall": 0.37759815242494227,
+      "f1-score": 0.4057071960297767,
+      "support": 866.0
+    },
+    "Vysoky potencial": {
+      "precision": 0.33259911894273125,
+      "recall": 0.5471014492753623,
+      "f1-score": 0.4136986301369863,
+      "support": 276.0
+    },
+    "accuracy": 0.49593740595847124,
+    "macro avg": {
+      "precision": 0.45678401914796624,
+      "recall": 0.49498744265914685,
+      "f1-score": 0.46548753172902163,
+      "support": 3323.0
+    },
+    "weighted avg": {
+      "precision": 0.49094882444710203,
+      "recall": 0.49593740595847124,
+      "f1-score": 0.4864096123227484,
+      "support": 3323.0
+    }
+  },
+  "trained_at_utc": "2026-04-21T10:26:44.157833+00:00",
+  "raw_rows": 16748,
+  "clean_rows": 16615,
+  "duplicate_appids_removed": 133,
+  "test_size": 0.2,
+  "train_rows": 13292,
+  "test_rows": 3323,
+  "feature_count": 33,
+  "big_developer_count": 143,
+  "class_counts": {
+    "Velmi nizky zajem": 5696,
+    "Nizky zajem": 5208,
+    "Stredni zajem": 4329,
+    "Vysoky potencial": 1382
+  },
+  "n_estimators": 400,
+  "max_depth": 18,
+  "min_samples_leaf": 2,
+  "random_state": 42,
+  "model_type": "random_forest_popularity_classifier",
+  "top_feature_importance": [
+    {
+      "feature": "Log_Languages",
+      "importance": 0.23128886814993455
+    },
+    {
+      "feature": "Languages",
+      "importance": 0.21729169354104055
+    },
+    {
+      "feature": "Genre_Count",
+      "importance": 0.07864348001981121
+    },
+    {
+      "feature": "Genre_Free To Play",
+      "importance": 0.0746693696309731
+    },
+    {
+      "feature": "Is_Big_Dev",
+      "importance": 0.06679987339836499
+    },
+    {
+      "feature": "Multiplayer",
+      "importance": 0.04949876788748925
+    },
+    {
+      "feature": "Genre_Casual",
+      "importance": 0.037531630876370785
+    },
+    {
+      "feature": "Genre_Indie",
+      "importance": 0.03554863823874387
+    },
+    {
+      "feature": "Genre_Action",
+      "importance": 0.03520036896328014
+    },
+    {
+      "feature": "Genre_Simulation",
+      "importance": 0.033790709067873334
+    },
+    {
+      "feature": "Genre_Adventure",
+      "importance": 0.030385577602357182
+    },
+    {
+      "feature": "Genre_Strategy",
+      "importance": 0.028709972216947374
+    },
+    {
+      "feature": "Genre_RPG",
+      "importance": 0.02851156174713174
+    },
+    {
+      "feature": "Genre_Early Access",
+      "importance": 0.015238816939238738
+    },
+    {
+      "feature": "Genre_Massively Multiplayer",
+      "importance": 0.010511177203456009
+    }
+  ]
+}

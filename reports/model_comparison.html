@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Porovnání modelů</title>
+    <style>
+      :root {
+        --ink: #18232f;
+        --muted: #5f6f7e;
+        --line: #d5dde5;
+        --paper: #f6f8fa;
+        --panel: #ffffff;
+        --accent: #0f9f8f;
+        --accent-strong: #0f766e;
+        --rose: #e85d75;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 30px 0 42px;
+      }
+      header.hero {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 26px;
+        background: linear-gradient(90deg, rgba(15, 159, 143, 0.12), rgba(232, 93, 117, 0.08)), var(--panel);
+        box-shadow: 0 16px 42px rgba(24, 35, 47, 0.07);
+      }
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent-strong);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+      }
+      h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        line-height: 1.1;
+      }
+      .lead {
+        max-width: 780px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 18px 0 22px;
+      }
+      .cards article,
+      section,
+      .note-grid article {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+      .cards article {
+        padding: 14px;
+      }
+      .cards span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .cards strong {
+        display: block;
+        margin-top: 5px;
+        font-size: 1.08rem;
+      }
+      section {
+        margin-top: 18px;
+        padding: 20px;
+        overflow-x: auto;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 920px;
+      }
+      th, td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      th {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      td small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+      }
+      code {
+        background: #edf6f5;
+        color: var(--accent-strong);
+        border-radius: 8px;
+        padding: 4px 6px;
+      }
+      .rank {
+        color: var(--muted);
+        font-weight: 800;
+      }
+      .badge {
+        display: inline-flex;
+        margin-left: 8px;
+        border-radius: 8px;
+        padding: 4px 7px;
+        background: #edf6f5;
+        color: var(--accent-strong);
+        font-weight: 800;
+        font-size: 0.74rem;
+      }
+      .metric {
+        display: grid;
+        grid-template-columns: 54px 1fr;
+        gap: 8px;
+        align-items: center;
+      }
+      .metric div {
+        height: 9px;
+        background: #e3e9ef;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .metric b {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--rose));
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .class-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .class-list li {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 0;
+      }
+      .note-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .note-grid article {
+        padding: 14px;
+      }
+      .note-grid h3 {
+        margin: 0 0 7px;
+        font-size: 1rem;
+      }
+      .note-grid p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      @media (max-width: 900px) {
+        .cards,
+        .split,
+        .note-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="eyebrow">Model comparison</p>
+        <h1>Porovnání testovaných modelů</h1>
+        <p class="lead">Všechny modely jsou porovnané na stejných vyčištěných datech a stejném train/test splitu. Produkční model aplikace zůstává uložený zvlášť a tento report ho nepřepisuje.</p>
+      </header>
+
+      <div class="cards">
+        <article><span>Vyčištěných řádků</span><strong>16615</strong></article><article><span>Počet atributů</span><strong>33</strong></article><article><span>Testovací část</span><strong>20%</strong></article><article><span>Nejlepší model</span><strong>Random Forest final choice</strong></article>
+      </div>
+
+      <section>
+        <h2>Výsledky podle Macro F1</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Model</th>
+              <th>Macro F1</th>
+              <th>Accuracy</th>
+              <th>Balanced</th>
+              <th>Weighted F1</th>
+              <th>Trénování</th>
+              <th>Soubor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rank">1</td>
+              <td><strong>Random Forest final choice</strong><span class='badge'>finální volba</span><small>RandomForestClassifier</small></td>
+              <td>
+                <div class="metric"><span>0.465</span><div><b style="width:100.0%"></b></div></div>
+              </td>
+              <td>
+                <div class="metric"><span>0.496</span><div><b style="width:100.0%"></b></div></div>
+              </td>
+              <td>0.495</td>
+              <td>0.486</td>
+              <td>7.289s</td>
+              <td><code>random_forest_final_choice.joblib</code></td>
+            </tr>
+            
+            <tr>
+              <td class="rank">2</td>
+              <td><strong>Extra Trees</strong><small>ExtraTreesClassifier</small></td>
+              <td>
+                <div class="metric"><span>0.455</span><div><b style="width:97.8%"></b></div></div>
+              </td>
+              <td>
+                <div class="metric"><span>0.484</span><div><b style="width:97.6%"></b></div></div>
+              </td>
+              <td>0.501</td>
+              <td>0.476</td>
+              <td>2.533s</td>
+              <td><code>extra_trees.joblib</code></td>
+            </tr>
+            
+            <tr>
+              <td class="rank">3</td>
+              <td><strong>Decision Tree</strong><small>DecisionTreeClassifier</small></td>
+              <td>
+                <div class="metric"><span>0.449</span><div><b style="width:96.5%"></b></div></div>
+              </td>
+              <td>
+                <div class="metric"><span>0.482</span><div><b style="width:97.1%"></b></div></div>
+              </td>
+              <td>0.505</td>
+              <td>0.473</td>
+              <td>0.044s</td>
+              <td><code>decision_tree.joblib</code></td>
+            </tr>
+            
+            <tr>
+              <td class="rank">4</td>
+              <td><strong>K Nearest Neighbors</strong><small>KNeighborsClassifier</small></td>
+              <td>
+                <div class="metric"><span>0.442</span><div><b style="width:94.9%"></b></div></div>
+              </td>
+              <td>
+                <div class="metric"><span>0.476</span><div><b style="width:96.0%"></b></div></div>
+              </td>
+              <td>0.432</td>
+              <td>0.471</td>
+              <td>0.009s</td>
+              <td><code>k_nearest_neighbors.joblib</code></td>
+            </tr>
+            
+            <tr>
+              <td class="rank">5</td>
+              <td><strong>Logistic Regression</strong><small>LogisticRegression</small></td>
+              <td>
+                <div class="metric"><span>0.439</span><div><b style="width:94.4%"></b></div></div>
+              </td>
+              <td>
+                <div class="metric"><span>0.472</span><div><b style="width:95.3%"></b></div></div>
+              </td>
+              <td>0.504</td>
+              <td>0.461</td>
+              <td>0.676s</td>
+              <td><code>logistic_regression.joblib</code></td>
+            </tr>
+            
+            <tr>
+              <td class="rank">6</td>
+              <td><strong>Dummy most frequent</strong><small>DummyClassifier</small></td>
+              <td>
+                <div class="metric"><span>0.128</span><div><b style="width:27.4%"></b></div></div>
+              </td>
+              <td>
+                <div class="metric"><span>0.343</span><div><b style="width:69.1%"></b></div></div>
+              </td>
+              <td>0.250</td>
+              <td>0.175</td>
+              <td>0.018s</td>
+              <td><code>dummy_most_frequent.joblib</code></td>
+            </tr>
+            </tbody>
+        </table>
+      </section>
+
+      <div class="split">
+        <section>
+          <h2>Rozdělení tříd</h2>
+          <ul class="class-list"><li><span>Velmi nizky zajem</span><strong>5696</strong></li><li><span>Nizky zajem</span><strong>5208</strong></li><li><span>Stredni zajem</span><strong>4329</strong></li><li><span>Vysoky potencial</span><strong>1382</strong></li></ul>
+        </section>
+        <section>
+          <h2>Závěr</h2>
+          <p>Nejvyšší Macro F1 měl model <strong>Random Forest final choice</strong>. Finální volbou zůstává <strong>Random Forest</strong>, protože má dobrý poměr výkonu, stability a vysvětlitelnosti.</p>
+          <p>Všechny testované modely jsou uložené ve složce <code>compared_models</code>.</p>
+        </section>
+      </div>
+
+      <section>
+        <h2>Interpretace modelů</h2>
+        <div class="note-grid"><article><h3>Dummy baseline</h3><p>Kontrolní model, který ukazuje spodní hranici. Nic chytrého se neučí.</p></article><article><h3>Logistic Regression</h3><p>Jednoduchý lineární model. Dobře se vysvětluje, ale neumí dobře zachytit nelineární vztahy.</p></article><article><h3>Decision Tree</h3><p>Jeden rozhodovací strom. Je čitelný, ale méně stabilní než les stromů.</p></article><article><h3>K Nearest Neighbors</h3><p>Hledá podobné hry. U one-hot žánrů a více tříd je méně vhodný a predikce je pomalejší.</p></article><article><h3>Extra Trees</h3><p>Podobný Random Forestu, ale s větší náhodností ve stromech.</p></article><article><h3>Random Forest</h3><p>Finální volba. Vyšel nejlépe podle Macro F1 a dobře zvládá nelineární vztahy.</p></article></div>
+      </section>
+    </main>
+  </body>
+</html>

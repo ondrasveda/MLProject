@@ -1,0 +1,501 @@
+{
+  "created_at_utc": "2026-04-21T12:38:41.880929+00:00",
+  "note": "This comparison is only for evaluation. It does not overwrite models/steam_recommendations_model.joblib.",
+  "data_path": "C:\\Programovani\\Webovky\\MLProject\\data\\steam_games_data.csv",
+  "raw_rows": 16748,
+  "clean_rows": 16615,
+  "duplicate_appids_removed": 133,
+  "feature_count": 33,
+  "numeric_columns": [
+    "Multiplayer",
+    "Languages",
+    "Log_Languages",
+    "Is_Big_Dev",
+    "Genre_Count"
+  ],
+  "model_dir": "C:\\Programovani\\Webovky\\MLProject\\models\\compared_models",
+  "test_size": 0.2,
+  "random_state": 42,
+  "class_counts": {
+    "Velmi nizky zajem": 5696,
+    "Nizky zajem": 5208,
+    "Stredni zajem": 4329,
+    "Vysoky potencial": 1382
+  },
+  "labels": [
+    "Velmi nizky zajem",
+    "Nizky zajem",
+    "Stredni zajem",
+    "Vysoky potencial"
+  ],
+  "results": [
+    {
+      "name": "Random Forest final choice",
+      "estimator": "RandomForestClassifier",
+      "model_path": "C:\\Programovani\\Webovky\\MLProject\\models\\compared_models\\random_forest_final_choice.joblib",
+      "metrics": {
+        "accuracy": 0.49593740595847124,
+        "balanced_accuracy": 0.49498744265914685,
+        "macro_f1": 0.46548753172902163,
+        "weighted_f1": 0.4864096123227484,
+        "confusion_matrix": [
+          [
+            827,
+            196,
+            83,
+            33
+          ],
+          [
+            347,
+            343,
+            249,
+            103
+          ],
+          [
+            160,
+            212,
+            327,
+            167
+          ],
+          [
+            15,
+            23,
+            87,
+            151
+          ]
+        ],
+        "classification_report": {
+          "Velmi nizky zajem": {
+            "precision": 0.6130467012601928,
+            "recall": 0.7260755048287972,
+            "f1-score": 0.6647909967845659,
+            "support": 1139.0
+          },
+          "Nizky zajem": {
+            "precision": 0.44315245478036175,
+            "recall": 0.3291746641074856,
+            "f1-score": 0.3777533039647577,
+            "support": 1042.0
+          },
+          "Stredni zajem": {
+            "precision": 0.4383378016085791,
+            "recall": 0.37759815242494227,
+            "f1-score": 0.4057071960297767,
+            "support": 866.0
+          },
+          "Vysoky potencial": {
+            "precision": 0.33259911894273125,
+            "recall": 0.5471014492753623,
+            "f1-score": 0.4136986301369863,
+            "support": 276.0
+          },
+          "accuracy": 0.49593740595847124,
+          "macro avg": {
+            "precision": 0.45678401914796624,
+            "recall": 0.49498744265914685,
+            "f1-score": 0.46548753172902163,
+            "support": 3323.0
+          },
+          "weighted avg": {
+            "precision": 0.49094882444710203,
+            "recall": 0.49593740595847124,
+            "f1-score": 0.4864096123227484,
+            "support": 3323.0
+          }
+        },
+        "fit_seconds": 7.289,
+        "predict_seconds": 0.439
+      }
+    },
+    {
+      "name": "Extra Trees",
+      "estimator": "ExtraTreesClassifier",
+      "model_path": "C:\\Programovani\\Webovky\\MLProject\\models\\compared_models\\extra_trees.joblib",
+      "metrics": {
+        "accuracy": 0.48420102317183267,
+        "balanced_accuracy": 0.5005377954547596,
+        "macro_f1": 0.45541013337083835,
+        "weighted_f1": 0.4756348901436707,
+        "confusion_matrix": [
+          [
+            804,
+            204,
+            81,
+            50
+          ],
+          [
+            331,
+            322,
+            255,
+            134
+          ],
+          [
+            152,
+            186,
+            309,
+            219
+          ],
+          [
+            13,
+            25,
+            64,
+            174
+          ]
+        ],
+        "classification_report": {
+          "Velmi nizky zajem": {
+            "precision": 0.6184615384615385,
+            "recall": 0.7058823529411765,
+            "f1-score": 0.6592865928659286,
+            "support": 1139.0
+          },
+          "Nizky zajem": {
+            "precision": 0.4369063772048847,
+            "recall": 0.30902111324376197,
+            "f1-score": 0.36200112422709385,
+            "support": 1042.0
+          },
+          "Stredni zajem": {
+            "precision": 0.43582510578279265,
+            "recall": 0.3568129330254042,
+            "f1-score": 0.3923809523809524,
+            "support": 866.0
+          },
+          "Vysoky potencial": {
+            "precision": 0.30155979202772965,
+            "recall": 0.6304347826086957,
+            "f1-score": 0.4079718640093787,
+            "support": 276.0
+          },
+          "accuracy": 0.48420102317183267,
+          "macro avg": {
+            "precision": 0.44818820336923637,
+            "recall": 0.5005377954547596,
+            "f1-score": 0.45541013337083835,
+            "support": 3323.0
+          },
+          "weighted avg": {
+            "precision": 0.4876133558720235,
+            "recall": 0.48420102317183267,
+            "f1-score": 0.4756348901436707,
+            "support": 3323.0
+          }
+        },
+        "fit_seconds": 2.533,
+        "predict_seconds": 0.169
+      }
+    },
+    {
+      "name": "Decision Tree",
+      "estimator": "DecisionTreeClassifier",
+      "model_path": "C:\\Programovani\\Webovky\\MLProject\\models\\compared_models\\decision_tree.joblib",
+      "metrics": {
+        "accuracy": 0.48179356003611196,
+        "balanced_accuracy": 0.5048080162196118,
+        "macro_f1": 0.44907699938816736,
+        "weighted_f1": 0.4732651514923203,
+        "confusion_matrix": [
+          [
+            811,
+            174,
+            81,
+            73
+          ],
+          [
+            335,
+            329,
+            216,
+            162
+          ],
+          [
+            154,
+            179,
+            275,
+            258
+          ],
+          [
+            13,
+            23,
+            54,
+            186
+          ]
+        ],
+        "classification_report": {
+          "Velmi nizky zajem": {
+            "precision": 0.6176694592536177,
+            "recall": 0.7120280948200176,
+            "f1-score": 0.6615008156606852,
+            "support": 1139.0
+          },
+          "Nizky zajem": {
+            "precision": 0.4666666666666667,
+            "recall": 0.31573896353166986,
+            "f1-score": 0.37664567830566686,
+            "support": 1042.0
+          },
+          "Stredni zajem": {
+            "precision": 0.43929712460063897,
+            "recall": 0.31755196304849886,
+            "f1-score": 0.36863270777479895,
+            "support": 866.0
+          },
+          "Vysoky potencial": {
+            "precision": 0.27393225331369664,
+            "recall": 0.6739130434782609,
+            "f1-score": 0.38952879581151834,
+            "support": 276.0
+          },
+          "accuracy": 0.48179356003611196,
+          "macro avg": {
+            "precision": 0.44939137595865497,
+            "recall": 0.5048080162196118,
+            "f1-score": 0.44907699938816736,
+            "support": 3323.0
+          },
+          "weighted avg": {
+            "precision": 0.4952840182290914,
+            "recall": 0.48179356003611196,
+            "f1-score": 0.4732651514923203,
+            "support": 3323.0
+          }
+        },
+        "fit_seconds": 0.044,
+        "predict_seconds": 0.004
+      }
+    },
+    {
+      "name": "K Nearest Neighbors",
+      "estimator": "KNeighborsClassifier",
+      "model_path": "C:\\Programovani\\Webovky\\MLProject\\models\\compared_models\\k_nearest_neighbors.joblib",
+      "metrics": {
+        "accuracy": 0.4760758350887752,
+        "balanced_accuracy": 0.4318231595172608,
+        "macro_f1": 0.44170581772374784,
+        "weighted_f1": 0.47093017983319785,
+        "confusion_matrix": [
+          [
+            735,
+            305,
+            90,
+            9
+          ],
+          [
+            341,
+            429,
+            241,
+            31
+          ],
+          [
+            175,
+            298,
+            342,
+            51
+          ],
+          [
+            25,
+            50,
+            125,
+            76
+          ]
+        ],
+        "classification_report": {
+          "Velmi nizky zajem": {
+            "precision": 0.5760188087774295,
+            "recall": 0.6453028972783144,
+            "f1-score": 0.6086956521739131,
+            "support": 1139.0
+          },
+          "Nizky zajem": {
+            "precision": 0.39648798521256934,
+            "recall": 0.41170825335892514,
+            "f1-score": 0.403954802259887,
+            "support": 1042.0
+          },
+          "Stredni zajem": {
+            "precision": 0.42857142857142855,
+            "recall": 0.394919168591224,
+            "f1-score": 0.4110576923076923,
+            "support": 866.0
+          },
+          "Vysoky potencial": {
+            "precision": 0.4550898203592814,
+            "recall": 0.2753623188405797,
+            "f1-score": 0.3431151241534989,
+            "support": 276.0
+          },
+          "accuracy": 0.4760758350887752,
+          "macro avg": {
+            "precision": 0.4640420107301772,
+            "recall": 0.4318231595172608,
+            "f1-score": 0.44170581772374784,
+            "support": 3323.0
+          },
+          "weighted avg": {
+            "precision": 0.47125294954890407,
+            "recall": 0.4760758350887752,
+            "f1-score": 0.47093017983319785,
+            "support": 3323.0
+          }
+        },
+        "fit_seconds": 0.009,
+        "predict_seconds": 0.386
+      }
+    },
+    {
+      "name": "Logistic Regression",
+      "estimator": "LogisticRegression",
+      "model_path": "C:\\Programovani\\Webovky\\MLProject\\models\\compared_models\\logistic_regression.joblib",
+      "metrics": {
+        "accuracy": 0.4724646403851941,
+        "balanced_accuracy": 0.5037554513250837,
+        "macro_f1": 0.4393569483554278,
+        "weighted_f1": 0.46131712878947956,
+        "confusion_matrix": [
+          [
+            810,
+            203,
+            74,
+            52
+          ],
+          [
+            326,
+            333,
+            230,
+            153
+          ],
+          [
+            150,
+            176,
+            228,
+            312
+          ],
+          [
+            11,
+            17,
+            49,
+            199
+          ]
+        ],
+        "classification_report": {
+          "Velmi nizky zajem": {
+            "precision": 0.6245181187355435,
+            "recall": 0.7111501316944688,
+            "f1-score": 0.6650246305418719,
+            "support": 1139.0
+          },
+          "Nizky zajem": {
+            "precision": 0.4567901234567901,
+            "recall": 0.31957773512476007,
+            "f1-score": 0.3760587238848108,
+            "support": 1042.0
+          },
+          "Stredni zajem": {
+            "precision": 0.3924268502581756,
+            "recall": 0.2632794457274827,
+            "f1-score": 0.3151347615756738,
+            "support": 866.0
+          },
+          "Vysoky potencial": {
+            "precision": 0.2779329608938548,
+            "recall": 0.7210144927536232,
+            "f1-score": 0.4012096774193548,
+            "support": 276.0
+          },
+          "accuracy": 0.4724646403851941,
+          "macro avg": {
+            "precision": 0.437917013336091,
+            "recall": 0.5037554513250837,
+            "f1-score": 0.4393569483554278,
+            "support": 3323.0
+          },
+          "weighted avg": {
+            "precision": 0.48265199982306445,
+            "recall": 0.4724646403851941,
+            "f1-score": 0.46131712878947956,
+            "support": 3323.0
+          }
+        },
+        "fit_seconds": 0.676,
+        "predict_seconds": 0.004
+      }
+    },
+    {
+      "name": "Dummy most frequent",
+      "estimator": "DummyClassifier",
+      "model_path": "C:\\Programovani\\Webovky\\MLProject\\models\\compared_models\\dummy_most_frequent.joblib",
+      "metrics": {
+        "accuracy": 0.34276256394823956,
+        "balanced_accuracy": 0.25,
+        "macro_f1": 0.12763334827431644,
+        "weighted_f1": 0.1749917347992133,
+        "confusion_matrix": [
+          [
+            1139,
+            0,
+            0,
+            0
+          ],
+          [
+            1042,
+            0,
+            0,
+            0
+          ],
+          [
+            866,
+            0,
+            0,
+            0
+          ],
+          [
+            276,
+            0,
+            0,
+            0
+          ]
+        ],
+        "classification_report": {
+          "Velmi nizky zajem": {
+            "precision": 0.34276256394823956,
+            "recall": 1.0,
+            "f1-score": 0.5105333930972658,
+            "support": 1139.0
+          },
+          "Nizky zajem": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1042.0
+          },
+          "Stredni zajem": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 866.0
+          },
+          "Vysoky potencial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 276.0
+          },
+          "accuracy": 0.34276256394823956,
+          "macro avg": {
+            "precision": 0.08569064098705989,
+            "recall": 0.25,
+            "f1-score": 0.12763334827431644,
+            "support": 3323.0
+          },
+          "weighted avg": {
+            "precision": 0.11748617524437101,
+            "recall": 0.34276256394823956,
+            "f1-score": 0.1749917347992133,
+            "support": 3323.0
+          }
+        },
+        "fit_seconds": 0.018,
+        "predict_seconds": 0.003
+      }
+    }
+  ]
+}

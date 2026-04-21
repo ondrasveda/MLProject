@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Steam Recommendation Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v=asset_version) }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">ML projekt</p>
+          <h1>Predikce kategorie Steam popularity pro novou hru</h1>
+          <p class="lead">
+            Zadej základní vlastnosti hry a model odhadne, do jaké kategorie zájmu by podle nasbíraných Steam dat mohla patřit.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="predict-form" class="panel">
+          <div class="panel-header">
+            <p class="eyebrow">Vstup modelu</p>
+            <h2>Parametry hry</h2>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              <span>Počet jazyků</span>
+              <input id="languages" name="languages" type="number" min="0" value="8">
+            </label>
+          </div>
+
+          <p class="note">Cena není ve finálním modelu použitá. Free-to-play hru zadej výběrem žánru Free To Play.</p>
+
+          <div class="choice-row">
+            <label class="switch">
+              <input id="multiplayer" type="checkbox" checked>
+              <span>Multiplayer nebo co-op</span>
+            </label>
+            <label class="switch">
+              <input id="big-dev" type="checkbox">
+              <span>Big dev</span>
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Platformy</legend>
+            <div class="chips">
+              {% for platform in platforms %}
+                <label class="chip">
+                  <input type="checkbox" name="platform" value="{{ platform }}" {% if platform == "windows" %}checked{% endif %}>
+                  <span>{{ platform }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Žánry</legend>
+            <div class="genre-tools">
+              <input id="genre-filter" type="search" placeholder="Filtrovat žánry">
+              <button type="button" id="clear-genres">Vymazat</button>
+            </div>
+            <div class="chips genre-list" id="genre-list">
+              {% for genre in genres %}
+                <label class="chip genre-chip" data-genre="{{ genre|lower }}">
+                  <input type="checkbox" name="genre" value="{{ genre }}" {% if genre in ["Action", "Indie"] %}checked{% endif %}>
+                  <span>{{ genre }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <button class="primary" type="submit">Spočítat predikci</button>
+        </form>
+
+        <aside class="result-panel">
+          <div class="result-head">
+            <p class="eyebrow">Výsledek</p>
+          </div>
+          <div id="prediction" class="prediction">Čekám na vstup</div>
+          <p id="prediction-copy" class="result-copy">
+            Zadej hodnoty a model vybere nejpravděpodobnější kategorii.
+          </p>
+
+          <div class="probability-list" id="probability-list">
+            <div class="empty-state">Pravděpodobnosti kategorií se zobrazí po predikci.</div>
+          </div>
+
+          <div class="model-note">
+            <h2>Jak výsledek číst</h2>
+            <p>
+              Nejde o přesný počet recenzí. Model vrací kategorii a pravděpodobnosti, takže se výsledek dá brát jako orientační porovnání návrhů her.
+            </p>
+          </div>
+
+          {% if top_features %}
+            <div class="feature-list">
+              <h2>Hlavní signály odhadu</h2>
+              {% for item in top_features %}
+                <div class="feature-row">
+                  <span>{{ item.display_name }}</span>
+                  <strong>{{ item.detail }}</strong>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </aside>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js', v=asset_version) }}"></script>
+  </body>
+</html>
